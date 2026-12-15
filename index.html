@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Validation Lab</title>
+
+    <style>
+        body {
+            background: #0f172a;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            padding: 40px;
+            border: 2px solid #22c55e;
+            border-radius: 16px;
+            background: #1e293b;
+        }
+
+        h1 {
+            color: #22c55e;
+        }
+
+        .technical {
+            background: #020617;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .footer {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>SECURITY VALIDATION LAB</h1>
+
+        <h2>V02 - External Iframe Validation</h2>
+
+        <p>Contenido HTML de un origen independiente.</p>
+
+        <div class="technical">
+            <p>Origen del documento:</p>
+            <strong id="origin"></strong>
+
+            <p>Contexto de navegación:</p>
+            <strong id="context"></strong>
+        </div>
+
+        <p>
+            Página de prueba técnica controlada.
+        </p>
+
+        <p class="footer">
+            Sin formularios, captura de credenciales
+            ni almacenamiento de información.
+        </p>
+
+    </div>
+
+    <script>
+        document.getElementById("origin").textContent =
+            window.location.origin;
+
+        document.getElementById("context").textContent =
+            window.self === window.top
+                ? "Documento principal"
+                : "Documento incrustado en iframe";
+    </script>
+
+</body>
+</html>
